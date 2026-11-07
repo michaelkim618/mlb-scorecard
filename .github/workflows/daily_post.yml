@@ -333,8 +333,11 @@ jobs:
           TWITTER_API_SECRET: ${{ secrets.TWITTER_API_SECRET }}
           TWITTER_ACCESS_TOKEN: ${{ secrets.TWITTER_ACCESS_TOKEN }}
           TWITTER_ACCESS_SECRET: ${{ secrets.TWITTER_ACCESS_SECRET }}
-          ZERNIO_API_KEY: ${{ secrets.ZERNIO_API_KEY }}
-          INSTAGRAM_ACCOUNT_ID: ${{ secrets.INSTAGRAM_ACCOUNT_ID }}
+          # ⏸ 인스타그램 자동 포스팅 일시중지 (2026-11-07 사용자 요청). 홈페이지 예측 갱신은 그대로 동작.
+          # 재개 방법: 아래 PAUSED 줄을 지우고, 주석 처리한 두 줄의 '#'를 제거한다. (키는 GitHub Secrets에 그대로 있음)
+          INSTAGRAM_POSTING_PAUSED: "true"
+          # ZERNIO_API_KEY: ${{ secrets.ZERNIO_API_KEY }}
+          # INSTAGRAM_ACCOUNT_ID: ${{ secrets.INSTAGRAM_ACCOUNT_ID }}
         run: |
           if [ "${{ steps.config.outputs.MODE }}" = "results" ]; then
             python src/check_and_post.py --date ${{ steps.config.outputs.RUN_DATE }} --results

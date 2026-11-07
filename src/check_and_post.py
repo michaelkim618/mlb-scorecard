@@ -202,6 +202,11 @@ def run_slides(game_date: str, post_num: int) -> bool:
 
 def run_instagram_post(game_date: str, post_type: str = "prediction") -> bool:
     """인스타그램 포스팅 — 성공 여부 반환"""
+    # 일시중지 스위치: 워크플로 env INSTAGRAM_POSTING_PAUSED=true 이면 포스팅하지 않는다.
+    # (재개: daily_post.yml 에서 이 값을 지우거나 false 로 바꾸고, 주석 처리한 ZERNIO 키 전달을 되살린다)
+    if os.environ.get("INSTAGRAM_POSTING_PAUSED", "").strip().lower() in ("1", "true", "yes"):
+        print(f"  ⏸ 인스타그램 자동 포스팅 일시중지 중 — 포스팅 건너뜀 (type={post_type})")
+        return False
     # prediction 포스팅: 슬라이드 먼저 생성, 실패 시 포스팅 차단
     if post_type == "prediction":
         post_num = 1  # 기본값 (호출부에서 덮어씌울 수 없으므로 슬라이드는 별도 호출)
